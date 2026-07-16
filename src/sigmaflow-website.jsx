@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import SigmaLogo from './images/Sigmaflow-logo.png'
 
 // Color scheme: Wine (#6B2C3E, #8B3A50) + Grey (#4A4A4A, #E8E8E8)
 const COLORS = {
@@ -33,11 +34,11 @@ const Header = () => {
       <nav style={styles.navbar}>
         <div style={styles.navContainer}>
           <Link to="/" style={styles.logo}>
-            <span style={styles.logoText}>SigmaFlow</span>
+            <img src={SigmaLogo} alt="sigmaflow-logo" style={styles.logoImg} />
           </Link>
 
           {/* Desktop Navigation */}
-          <div style={styles.navLinks}>
+          <div className="nav-links" style={styles.navLinks}>
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -57,6 +58,7 @@ const Header = () => {
 
           {/* Mobile Menu Button */}
           <button
+            className={`menu-button${isOpen ? ' open' : ''}`}
             style={styles.menuButton}
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle navigation menu"
@@ -68,7 +70,7 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div style={styles.mobileMenu}>
+          <div className="mobile-menu" style={styles.mobileMenu}>
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -810,18 +812,15 @@ const styles = {
   logo: {
     textDecoration: 'none',
   },
-  logoText: {
-    fontSize: '22px',
-    fontWeight: '700',
-    color: COLORS.wine,
+  logoImg: {
+    maxWidth: '70px',
+    width: '100%',
+    // height: '30%',
   },
   navLinks: {
     display: 'flex',
     gap: '32px',
     alignItems: 'center',
-    '@media (max-width: 768px)': {
-      display: 'none',
-    },
   },
   navLink: {
     textDecoration: 'none',
@@ -837,15 +836,13 @@ const styles = {
     paddingBottom: '4px',
   },
   menuButton: {
-    display: 'none',
     backgroundColor: 'transparent',
     border: 'none',
     fontSize: '24px',
     cursor: 'pointer',
     color: COLORS.wine,
-    '@media (max-width: 768px)': {
-      display: 'block',
-    },
+    padding: '8px',
+    lineHeight: '1',
   },
   mobileMenu: {
     display: 'flex',
@@ -863,7 +860,7 @@ const styles = {
 
   // Buttons
   primaryButton: {
-    backgroundColor: COLORS.wine,
+    backgroundColor: COLORS.wine_lighter,
     color: COLORS.white,
     padding: '12px 28px',
     textDecoration: 'none',
@@ -875,15 +872,16 @@ const styles = {
     transition: 'background-color 0.3s',
     display: 'inline-block',
   },
+
   secondaryButton: {
     backgroundColor: 'transparent',
-    color: COLORS.wine,
+    color: COLORS.grey_light,
     padding: '12px 28px',
     textDecoration: 'none',
     borderRadius: '4px',
     fontWeight: '600',
     fontSize: '14px',
-    border: `2px solid ${COLORS.wine}`,
+    border: `2px solid ${COLORS.wine_lighter}`,
     cursor: 'pointer',
     transition: 'all 0.3s',
     display: 'inline-block',
@@ -895,19 +893,21 @@ const styles = {
     textDecoration: 'none',
     borderRadius: '4px',
     fontWeight: '600',
-    fontSize: '14px',
+    fontSize: '10px',
     border: 'none',
     cursor: 'pointer',
   },
 
   // Hero Section
   hero: {
-    backgroundColor: `linear-gradient(135deg, ${COLORS.wine} 0%, ${COLORS.wine_light} 100%)`,
+    backgroundColor: COLORS.wine_light,
     color: COLORS.white,
     padding: '100px 20px',
     textAlign: 'center',
   },
   heroContent: {
+    flex: 'flex column',
+    alignItems: 'left',
     maxWidth: '700px',
     margin: '0 auto',
   },
