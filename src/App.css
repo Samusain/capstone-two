@@ -1,0 +1,32 @@
+/* ===== Navigation Responsive Styles ===== */
+
+.menu-button {
+  display: none;
+}
+
+/* On ≤ 768px (tablet & mobile): hide desktop nav, show hamburger */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none !important;
+  }
+
+  .menu-button {
+    display: block !important;
+  }
+}
+
+/* Mobile menu slide animation */
+.mobile-menu {
+  animation: slideDown 0.25s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
